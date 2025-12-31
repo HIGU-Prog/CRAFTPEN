@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — CRAFTPEN</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="CRAFTPEN Home">
+      <span class="brandMark">CRAFTPEN</span>
+    </a>
+
+    <nav class="nav">
+      <a href="index.html" class="navLink">Головна</a>
+      <a href="about.html" class="navLink isActive">Про нас</a>
+      <a href="contact.html" class="navLink">Контакти</a>
+    </nav>
+  </header>
+
+  <div class="bg">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <main class="shell">
+    <section class="view">
+      <section class="page">
+        <h2 class="pageTitle">Про нас</h2>
+        <p class="pageText">
+            Ми створюємо персоналізовані ручки з продуманим і зрозумілим підходом. Якісні компоненти, чиста збірка та кастомізація без зайвих ускладнень. Ви обираєте кольори і деталі — ми збираємо все точно й швидко.
+        </p>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Швидка доставка</h3>
+            <p>Мінімум очікування. Ми працюємо чітко й оперативно, щоб ви отримали свою ручку якомога швидше.</p>
+          </div>
+          <div class="card">
+            <h3>Зручний редактор</h3>
+            <p>У нашому редакторі ви самі створюєте ручку: обираєте корпус, грип, кольори, фінальний вигляд та інше. Усе наочно, просто й під вашим контролем.</p>
+          </div>
+          <div class="card">
+            <h3>Створено надовго</h3>
+            <p>Надійні матеріали, стабільна збірка та увага до деталей — щоб ручка виглядала добре й служила довго.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> CRAFTPEN</span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>

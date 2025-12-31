@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — CRAFTPEN</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brandMark">CRAFTPEN</span>
+    </a>
+
+    <nav class="nav">
+      <a href="index.html" class="navLink">Головна</a>
+      <a href="about.html" class="navLink">Про нас</a>
+      <a href="contact.html" class="navLink isActive">Контакти</a>
+    </nav>
+  </header>
+
+  <!-- Background -->
+  <div class="bg">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Content -->
+  <main class="shell">
+    <section class="view">
+
+      <section class="page">
+        <h2 class="pageTitle">Контакти</h2>
+
+        <!-- Vertical contact list -->
+        <div class="contactList">
+
+          <a class="contactLine" href="https://instagram.com/craftpen.official" target="_blank">
+            <span class="icon">
+              <!-- Instagram -->
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+                <circle cx="17" cy="7" r="1.2" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="text">
+              <strong>Instagram</strong>
+              <span>@craftpen.official</span>
+            </span>
+          </a>
+
+          <div class="contactLine">
+            <span class="icon">
+              <!-- Phone -->
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                <path d="M4 4h5l2 5-3 2c1.5 3 4 5.5 7 7l2-3 5 2v5c-9 0-18-9-18-18z"
+                      stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="text">
+              <strong>Phone</strong>
+              <span>+380 (97) 988 31 50 - з питань замовлень, статусу замовлення та інших звернень</span>
+              <span>+380 (67) 496 37 71 - з технічних питань щодо сайту та технічного сервісу</span>
+            </span>
+          </div>
+
+
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span>© <span id="year"></span> CRAFTPEN</span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

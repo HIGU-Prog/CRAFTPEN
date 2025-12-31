@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Стіл складання — CRAFTPEN</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .ctWrap{
+      position: fixed;
+      inset: 64px 0 44px 0;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 0;
+      z-index: 2;
+    }
+    .ctLeft{
+      padding: 18px 14px;
+      border-right: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(12px);
+    }
+    .ctTitle{
+      margin: 0 0 14px 0;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: .02em;
+    }
+    .section{ margin-bottom: 14px; }
+    .sectionLabel{
+      margin: 10px 0 8px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: .02em;
+    }
+    .swGrid{
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+    .sw{
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 10px 26px rgba(0,0,0,.22);
+      cursor: pointer;
+      transition: .14s ease;
+    }
+    .sw:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.28);
+    }
+    .sw.isActive{
+      outline: 2px solid rgba(233,236,245,.85);
+      outline-offset: 2px;
+    }
+    .ctRight{
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .pen2d{
+      width: min(520px, 60vw);
+      height: min(880px, 74vh);
+      display: grid;
+      place-items: center;
+    }
+
+    /* bottom center code */
+    .codeBottom{
+      position: fixed;
+      left: 50%;
+      bottom: 58px;
+      transform: translateX(-50%);
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 60px rgba(0,0,0,.45);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-weight: 900;
+      letter-spacing: .10em;
+      color: rgba(233,236,245,.95);
+      user-select: all;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 980px){
+      .ctWrap{ grid-template-columns: 1fr; }
+      .ctLeft{
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,.12);
+      }
+      .pen2d{
+        width: min(480px, 92vw);
+        height: min(760px, 58vh);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brandMark">CRAFTPEN</span></a>
+    <nav class="nav">
+      <a href="index.html" class="navLink">Головна</a>
+      <a href="about.html" class="navLink">Про нас</a>
+      <a href="contact.html" class="navLink">Контакти</a>
+      <a href="crafttable.html" class="navLink isActive">Стіл складання</a>
+    </nav>
+  </header>
+
+  <div class="bg">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="ctWrap">
+
+    <!-- LEFT -->
+    <aside class="ctLeft">
+      <div class="ctTitle">Палітра кольорів</div>
+
+      <div class="section" data-part="body">
+        <div class="sectionLabel">Корпус</div>
+        <div class="swGrid" data-swatches="body"></div>
+      </div>
+
+      <div class="section" data-part="tip">
+        <div class="sectionLabel">Наконечник</div>
+        <div class="swGrid" data-swatches="tip"></div>
+      </div>
+
+      <div class="section" data-part="clip">
+        <div class="sectionLabel">Кліпса</div>
+        <div class="swGrid" data-swatches="clip"></div>
+      </div>
+
+      <div class="section" data-part="button">
+        <div class="sectionLabel">Кнопка</div>
+        <div class="swGrid" data-swatches="button"></div>
+      </div>
+
+      <div class="section" data-part="ink">
+        <div class="sectionLabel">Чорнило</div>
+        <div class="swGrid" data-swatches="ink"></div>
+      </div>
+    </aside>
+
+    <!-- RIGHT -->
+    <section class="ctRight">
+      <div class="pen2d">
+        <svg viewBox="0 0 220 760" width="100%" height="100%" aria-label="Попередній перегляд ручки">
+          <!-- body shadow -->
+          <rect x="92" y="135" width="36" height="520" rx="16" fill="rgba(0,0,0,.18)"></rect>
+
+          <!-- BUTTON -->
+          <rect id="p-button" x="94" y="70" width="32" height="56" rx="8"></rect>
+
+          <!-- BODY -->
+          <rect id="p-body" x="74" y="120" width="72" height="480" rx="10"></rect>
+
+          <!-- CLIP -->
+          <path id="p-clip" d="M150 190
+            C182 250, 182 340, 150 420
+            C145 432, 152 448, 164 452"
+            fill="none" stroke-width="10" stroke-linecap="round"></path>
+
+          <!-- TIP -->
+          <path id="p-tip" d="M82 600 L138 600 L126 690 L94 690 Z"></path>
+
+          <!-- NIB / INK LINE (changes color) -->
+          <rect id="p-ink" x="108" y="690" width="4" height="54" rx="2"></rect>
+        </svg>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- bottom code -->
+  <div class="codeBottom" id="penCode">КОД РУЧКИ: —</div>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> CRAFTPEN</span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Shared palette for ALL parts, same numbering 01..N
+    const COLORS = [
+      { name:"Чорний",    hex:"#0f1116" }, //01
+      { name:"Білий",     hex:"#e9ecf5" }, //02
+      { name:"Сірий",     hex:"#606a78" }, //03
+      { name:"Червоний",  hex:"#ff4b4b" }, //04
+      { name:"Помаранчевий", hex:"#ff7a1a" }, //05
+      { name:"Жовтий",    hex:"#f2b705" }, //06
+      { name:"Зелений",   hex:"#22c55e" }, //07
+      { name:"Бірюзовий", hex:"#06b6d4" }, //08
+      { name:"Синій",     hex:"#2f6cff" }, //09
+      { name:"Фіолетовий",hex:"#7a4bff" }, //10
+      { name:"Рожевий",   hex:"#ff4bd6" }  //11
+    ];
+
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const getHex = (i) => COLORS[i - 1].hex;
+
+    // Same system you wanted: B C M G I
+    // Tip = M, Body = G (so it stays 5 parts)
+    const state = {
+      body: 9,     // G
+      tip:  3,     // M
+      clip: 7,     // C
+      button: 5,   // B
+      ink:  1      // I
+    };
+
+    function buildCode(){
+      return (
+        `B${pad2(state.button)}` +
+        `C${pad2(state.clip)}` +
+        `M${pad2(state.tip)}` +
+        `G${pad2(state.body)}` +
+        `I${pad2(state.ink)}`
+      );
+    }
+
+    function renderSwatches(part){
+      const host = document.querySelector(`[data-swatches="${part}"]`);
+      host.innerHTML = "";
+
+      COLORS.forEach((c, idx0) => {
+        const idx = idx0 + 1;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "sw";
+        b.style.background = c.hex;
+        if (state[part] === idx) b.classList.add("isActive");
+
+        b.title = `${pad2(idx)} — ${c.name}`;
+
+        b.addEventListener("click", () => {
+          state[part] = idx;
+          renderSwatches(part);
+          applyPreview();
+        });
+
+        host.appendChild(b);
+      });
+    }
+
+    function applyPreview(){
+      document.getElementById("p-body").setAttribute("fill", getHex(state.body));
+      document.getElementById("p-tip").setAttribute("fill", getHex(state.tip));
+      document.getElementById("p-button").setAttribute("fill", getHex(state.button));
+      document.getElementById("p-clip").setAttribute("stroke", getHex(state.clip));
+
+      // INK визуально меняется
+      document.getElementById("p-ink").setAttribute("fill", getHex(state.ink));
+
+      document.getElementById("penCode").textContent = `КОД РУЧКИ: ${buildCode()}`;
+    }
+
+    ["body","tip","clip","button","ink"].forEach(renderSwatches);
+    applyPreview();
+  </script>
+
+</body>
+</html>

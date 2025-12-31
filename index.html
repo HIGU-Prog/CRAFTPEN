@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CRAFTPEN</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="CRAFTPEN Home">
+      <span class="brandMark">CRAFTPEN</span>
+    </a>
+
+    <nav class="nav">
+      <a href="index.html" class="navLink isActive">Головна</a>
+      <a href="about.html" class="navLink">Про нас</a>
+      <a href="contact.html" class="navLink">Контакти</a>
+    </nav>
+  </header>
+
+  <div class="bg">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <main class="shell">
+    <section class="view">
+      <div class="hero">
+        <h1 class="title gradientText">CRAFTPEN</h1>
+
+        <p class="subtitle">
+          Створіть персоналізовану ручку з продуманою кастомізацією — кольори, деталі, фініші та інше.
+          Чітко. Надійно.
+        </p>
+
+        <div class="ctaRow">
+          <a class="cta" href="craft-table.html">
+            <span class="ctaIcon" aria-hidden="true">🛠️</span>
+
+
+            </span>
+            <span class="ctaText">Почати створення</span>
+          </a>
+          <div class="ctaRow">
+          <a class="cta" href="faq_howtoorder.html">
+            <span >
+              </svg>
+            </span>
+            <span class="ctaText">Як замовити?</span>
+          </a>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> CRAFTPEN</span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>
